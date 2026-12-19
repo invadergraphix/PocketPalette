@@ -1,0 +1,43 @@
+# SwiftPM, Xcode and macOS
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local builds, release packages and signing material
+*.app/
+*.dmg
+*.pkg
+*.zip
+*.xcarchive/
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Device data and captures
+Backups/
+*.[sS][pP][pP]
+*.syx
+*.mid
+*.midi
+*.log
+SHA256SUMS
+
+# Private development history and design studies
+/.local/
+/Design/
+/MidiSuite.md
+
+# Keep live-device experiments and virtual MIDI tools out of the offline suite
+/Checks/backup.c
+/Checks/disconnect.c
+/Checks/observe.c
+/Checks/preview.c
+/Checks/virtual.c
+/Checks/decode_replies.py
