@@ -31,8 +31,9 @@ static int decode(const uint8_t *src,int len,uint8_t *out){
     return v?0:n;
 }
 static int matches(uint8_t *r,int size,int area,int addr,int count){
-    uint8_t header[]={35,8+count,0,0,area,addr&255,addr>>8,0,0,count,0,0};
-    if(size!=15+count || memcmp(r+2,header,sizeof header)) return 0;
+    // The checksum starts at byte 6, so match the complete reply prefix too.
+    uint8_t header[]={0,89,35,8+count,0,0,area,addr&255,addr>>8,0,0,count,0,0};
+    if(count<1 || count>8 || size!=15+count || memcmp(r,header,sizeof header)) return 0;
     uint8_t sum=0;
     for(int i=6;i<size;i++) sum+=r[i];
     return sum==255;

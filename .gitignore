@@ -41,3 +41,5 @@ SHA256SUMS
 /Checks/preview.c
 /Checks/virtual.c
 /Checks/decode_replies.py
+
+/dist/

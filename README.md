@@ -6,25 +6,38 @@
 
 A native macOS editor for the **M-VAVE SMC-PAD Pocket**. Set pad colors, edit MIDI notes and back up all four presets over USB. Built with SwiftUI and CoreMIDI.
 
-**v0.9.2 · Development build** — Independent project by INVADERGRAPHIX. Not affiliated with or endorsed by M-VAVE.
+**v1.0.0 · Build 20** — Independent project by INVADERGRAPHIX. Not affiliated with or endorsed by M-VAVE.
 
 > [!IMPORTANT]
 > **Back up all four presets before editing.** Clicking a color swatch sends it to the active pad immediately. **Save All Four Presets to Device** overwrites all four presets retained after power-off, including those you are not viewing. Keep USB and power connected until verification finishes.
 
-## Build and launch
+## Requirements and download
 
-- macOS 13 or later is the deployment target. Tested on Apple silicon. Intel Macs and other firmware versions have not been verified.
-- Use Xcode 15 or later with Swift 5.9 or later and the macOS SDK. No third-party packages are required.
-- Connect one SMC-PAD Pocket via USB. Bluetooth, other controllers and non-Note pad editing are outside the current scope.
+- **The DMG is for Apple silicon Macs only** and targets macOS 13 or later. It does not run on Intel Macs.
+- Connect one SMC-PAD Pocket via USB. Bluetooth, other controllers and non-Note pad editing are outside the current scope. Other firmware versions have not been tested.
+- Look for the matching DMG and SHA-256 checksum on [this project's GitHub Releases page](https://github.com/invadergraphix/PocketPalette/releases). Do not open the DMG if the checksum differs.
 
-From the project root, run:
+## Install from a DMG and open for the first time
 
-```sh
-./build-app.sh
-open "Pocket Palette.app"
-```
+1. Open the downloaded `.dmg` and drag **Pocket Palette** to **Applications**.
+2. When copying finishes, eject the disk image. In Finder, open **Applications** and double-click **Pocket Palette**. If it opens, skip to “First session” below.
 
-This creates a locally signed development app in the project folder. It uses an ad hoc signature and is not Apple-notarized. You can also open `Package.swift` in Xcode to work on the code. Use the script for the app bundle, icon and version information.
+### If macOS blocks the app because it cannot verify the developer
+
+This build uses an ad hoc signature and has not been notarized by Apple. **Continue only if you trust the source and the alert names Pocket Palette.** Stop if macOS reports damage or malware.
+
+1. Dismiss the alert. From the Apple menu, choose **System Settings → Privacy & Security**.
+2. Scroll to **Security**, click **Open** next to Pocket Palette, then choose **Open Anyway**. Authenticate if prompted by macOS.
+3. The button is available for about an hour after you try to open the app. If it’s missing, try opening Pocket Palette from **Applications** again, then check the settings again.
+
+macOS saves an exception for this app only. You can reopen the same build by double-clicking it. [Apple’s instructions](https://support.apple.com/en-us/guide/mac-help/mh40616/mac)
+
+## Updating Pocket Palette
+
+1. In the old version, read the device and choose **Presets → Back Up All Four Presets…**. Wait for completion and keep the entire folder, including `SHA256SUMS`. This backup excludes bank and pad names stored on your Mac.
+2. Wait for all device activity to finish, then quit Pocket Palette with **⌘Q**. Open the new DMG and drag the app to **Applications**. If Finder asks you to replace an app, check that it is **Pocket Palette** before confirming.
+3. Eject the DMG after copying and open the app from **Applications**. **macOS may ask you to approve the new version even if you approved the previous one.** If prompted, follow the first-launch instructions above.
+4. Click **Connect & Read** to check the active preset and bank. Updating the app alone requires no preset restore or permanent save to the device.
 
 ## First session
 
@@ -44,6 +57,19 @@ This creates a locally signed development app in the project folder. It uses an 
 - When a sibling `SHA256SUMS` file exists, import checks the selected file against it. A standalone export without a checksum receives format checks only. Keep the original filenames and use trusted backups.
 
 **If USB disconnects or a write fails**, some changes may already have reached the device. There is no automatic rollback. Reconnect one Pocket, click **Connect & Read** and inspect the results before retrying or restoring. Do not repeat a permanent save just because the acknowledgement was lost.
+
+## Build and launch from source
+
+- Use Xcode 15 or later with Swift 5.9 or later and the macOS SDK. No third-party packages are required.
+
+From the project root, run:
+
+```sh
+APP_VERSION=1.0.0 APP_BUILD=20 BUILD_CONFIG=release ./build-app.sh
+open "Pocket Palette.app"
+```
+
+This creates a locally signed development app in the project folder. It uses an ad hoc signature and is not Apple-notarized. You can also open `Package.swift` in Xcode to work on the code. Use the script for the app bundle, icon and version information.
 
 ## Development and testing
 

@@ -27,6 +27,11 @@ int main(void){
         assert(!memcmp(raw+14,values,width));
         raw[2]=35;
         assert(matches(raw,15+width,5,11700,width));
+        for(int j=0;j<6;j++){
+            raw[j]^=1;
+            assert(!matches(raw,15+width,5,11700,width));
+            raw[j]^=1;
+        }
     }
     assert(!frame(buf,5,0,9,values));
     uint8_t expectedSave[]={0,89,34,8,0,0,5,0,0,0,0,0,0,0,250};
