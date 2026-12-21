@@ -4,12 +4,17 @@
 
 **English** · [日本語](README.ja.md)
 
-A native macOS editor for the **M-VAVE SMC-PAD Pocket**. Set pad colors, edit MIDI notes and back up all four presets over USB. Built with SwiftUI and CoreMIDI.
+Pocket Palette is a native macOS editor for the **M-VAVE SMC-PAD Pocket**, a 16-pad MIDI controller. Set pad colors, edit MIDI notes and back up all four presets over USB. Built with SwiftUI and CoreMIDI.
 
 **v1.0.0 · Build 20** — Independent project by INVADERGRAPHIX. Not affiliated with or endorsed by M-VAVE.
 
 > [!IMPORTANT]
 > **Back up all four presets before editing.** Clicking a color swatch sends it to the active pad immediately. **Save All Four Presets to Device** overwrites all four presets retained after power-off, including those you are not viewing. Keep USB and power connected until verification finishes.
+
+<p align="center">
+  <a href="https://www.invadergraphix.com/pocket_palette/en.html"><img src="https://www.invadergraphix.com/pocket_palette/pocket.svg" width="320" alt="Front view of the M-VAVE SMC-PAD Pocket with pad 1 highlighted in green"></a><br>
+  <strong>M-VAVE SMC-PAD Pocket · 16-pad MIDI controller</strong>
+</p>
 
 ## Requirements and download
 

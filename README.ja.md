@@ -4,12 +4,17 @@
 
 [English](README.md) · **日本語**
 
-**M-VAVE SMC-PAD Pocket** 用のMacネイティブエディターです。USB接続でパッドの色やMIDIノートを編集し、4つのプリセットをまとめてバックアップできます。SwiftUIとCoreMIDIで開発しています。
+Pocket Paletteは、M-VAVEの16パッドMIDIコントローラー **SMC-PAD Pocket** 専用のMacアプリです。USB接続でパッドの色やMIDIノートを編集し、4つのプリセットをまとめてバックアップできます。SwiftUIとCoreMIDIで開発しています。
 
 **v1.0.0（Build 20）** — INVADERGRAPHIXによる非公式プロジェクトです。M-VAVEとの提携や同社からの公認はありません。
 
 > [!IMPORTANT]
 > **編集前に必ず全4件をバックアップしてください。** 色見本をクリックすると、その場で選択中のパッドに色を送信します。「本体に全4件を永続保存」では、表示していないプリセットも含めて電源を切った後に残る4件すべてを上書きします。照合が終わるまでUSBや電源を切らないでください。
+
+<p align="center">
+  <a href="https://www.invadergraphix.com/pocket_palette/"><img src="https://www.invadergraphix.com/pocket_palette/pocket.svg" width="320" alt="M-VAVE SMC-PAD Pocketの正面図。左下のPAD 1を緑で表示"></a><br>
+  <strong>M-VAVE SMC-PAD Pocket · 16パッドMIDIコントローラー</strong>
+</p>
 
 ## 対応環境とダウンロード
 
